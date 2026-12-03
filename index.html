@@ -1,224 +1,98 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#236a55">
-  <meta name="description" content="Batam 四天三夜手机行程，包含交通、餐厅、住宿、活动与码头提醒。">
-  <title>Batam 4D3N · 10–13 Dec 2026</title>
-  <style>
-    :root{--ink:#20312b;--sub:#6c7c75;--paper:#f3f6f3;--card:#fff;--line:#dfe6e1;--green:#236a55;--green-2:#dfeee7;--amber:#9a651d;--amber-bg:#fff3dc;--shadow:0 14px 38px rgba(27,55,44,.11);--radius:22px;color-scheme:light}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.55}
-    button,a{font:inherit}
-    button{cursor:pointer}
-    a{color:inherit}
-    .shell{width:min(100%,760px);margin:auto;min-height:100vh;background:var(--paper);padding-bottom:92px}
-    .hero{background:linear-gradient(145deg,#1e604d,#2f7a63);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 22px 24px;border-radius:0 0 30px 30px;box-shadow:var(--shadow)}
-    .eyebrow{display:flex;justify-content:space-between;gap:14px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;opacity:.82}
-    .hero h1{font-size:clamp(2rem,9vw,3.4rem);line-height:1.06;letter-spacing:-.045em;margin:34px 0 8px;font-weight:650}
-    .hero p{margin:0;opacity:.84}
-    .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-    .hero-chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.13);font-size:.86rem}
-    .hero-chip svg{width:17px;height:17px}
-    .day-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:18px 16px 8px;position:sticky;top:0;z-index:20;background:rgba(243,246,243,.92);backdrop-filter:blur(12px)}
-    .day-tab{border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);padding:10px 5px;display:grid;gap:1px;min-height:58px}
-    .day-tab strong{font-size:1rem}.day-tab span{font-size:.72rem;color:var(--sub);letter-spacing:.06em}
-    .day-tab[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
-    .day-tab[aria-selected="true"] span{color:#d9eee5}
-    main{padding:8px 16px 28px}
-    .panel[hidden]{display:none}
-    .notice{display:flex;gap:12px;align-items:flex-start;background:var(--amber-bg);color:#604515;border-radius:18px;padding:15px 16px;margin:10px 0 18px}
-    .notice svg{width:22px;min-width:22px;margin-top:2px}.notice strong{display:block}.notice span{display:block;font-size:.88rem;opacity:.78;margin-top:2px}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:24px 2px 12px}
-    .section-head h2{font-size:1.18rem;margin:0}.section-head p{font-size:.82rem;color:var(--sub);margin:0}
-    .timeline{position:relative}
-    .event{display:grid;grid-template-columns:54px 14px 1fr;gap:10px;position:relative;padding:6px 0 16px}
-    .event:after{content:"";position:absolute;left:70px;top:25px;bottom:-1px;width:1px;background:var(--line)}
-    .event:last-child:after{display:none}
-    .event time{font-size:.82rem;color:var(--sub);padding-top:4px;font-variant-numeric:tabular-nums}
-    .dot{width:10px;height:10px;border-radius:50%;background:#a8b6af;margin-top:7px;z-index:1;box-shadow:0 0 0 4px var(--paper)}
-    .event.major .dot{background:var(--green)}
-    .event-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 15px;box-shadow:0 5px 18px rgba(27,55,44,.05)}
-    .event-card .tag{font-size:.74rem;color:var(--green);font-weight:650;letter-spacing:.06em;text-transform:uppercase}
-    .event-card h3{font-size:1rem;margin:2px 0 5px}.event-card p{font-size:.88rem;color:var(--sub);margin:0}
-    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
-    .map-btn,.soft-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;border:0;border-radius:11px;padding:8px 11px;font-size:.84rem;font-weight:600}
-    .map-btn{background:var(--green);color:#fff}.soft-btn{background:var(--green-2);color:var(--green)}
-    .map-btn svg,.soft-btn svg{width:15px;height:15px}
-    .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-    .quick-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;min-height:116px}
-    .quick-card svg{width:20px;height:20px;color:var(--green)}.quick-card h3{font-size:.94rem;margin:10px 0 4px}.quick-card p{font-size:.8rem;color:var(--sub);margin:0}
-    .food-list{display:grid;gap:10px}
-    .food-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:start}
-    .food-card h3{font-size:.98rem;margin:0}.food-card p{grid-column:1/-1;font-size:.86rem;color:var(--sub);margin:0}.food-card a{color:var(--green);text-decoration:none;font-weight:650;font-size:.82rem}
-    .checklist{display:grid;gap:9px}
-    .check-row{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px}
-    .check-row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green)}
-    .check-row span{font-size:.9rem}.check-row small{display:block;color:var(--sub);margin-top:2px}
-    .bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,760px);height:74px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30;display:grid;grid-template-columns:repeat(3,1fr)}
-    .nav-btn{border:0;background:transparent;color:var(--sub);display:grid;justify-items:center;gap:2px;font-size:.72rem;padding:3px;border-radius:12px}.nav-btn svg{width:21px;height:21px}.nav-btn[aria-selected="true"]{color:var(--green);background:var(--green-2)}
-    .site-view[hidden]{display:none}
-    .page-title{margin:18px 2px 6px;font-size:1.6rem;line-height:1.2}.page-sub{margin:0 2px 20px;color:var(--sub)}
-    .map-cluster{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:12px}.map-cluster h3{margin:0 0 5px;font-size:1rem}.map-cluster p{margin:0 0 12px;color:var(--sub);font-size:.86rem}.link-grid{display:flex;gap:8px;flex-wrap:wrap}
-    footer{text-align:center;color:var(--sub);font-size:.78rem;padding:12px 10px 4px}
-    @media(min-width:700px){body{padding:26px}.shell{border-radius:34px;overflow:hidden;box-shadow:0 28px 80px rgba(27,55,44,.12)}.bottom-nav{bottom:22px;border:1px solid var(--line);border-radius:20px;width:520px;box-shadow:var(--shadow)}.hero{border-radius:0 0 30px 30px}.quick-grid{grid-template-columns:repeat(4,1fr)}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123f35">
+<title>Batam 4D3N · 10–13 December 2026</title>
+<style>
+:root{--g:#123f35;--g2:#1f6b56;--mint:#eaf5ef;--cream:#f7f4ec;--card:#fff;--ink:#17231f;--soft:#687770;--line:#dbe6df;--orange:#e8833a;--blue:#3284bd;--purple:#7b67b4;--shadow:0 12px 30px rgba(24,54,44,.11)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-bottom:150px}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;padding-bottom:0}button,a{font:inherit}button{color:inherit}a{text-decoration:none;color:inherit}.view{max-width:760px;margin:auto}
+.hero{background:linear-gradient(145deg,#123f35,#216a56);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 18px 24px;border-radius:0 0 28px 28px;box-shadow:var(--shadow)}.eyebrow{font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;opacity:.72;font-weight:800}.hero h1{font-size:2rem;line-height:1.05;margin:8px 0}.hero>p{margin:0;opacity:.8}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:rgba(255,255,255,.12);border-radius:15px;padding:10px}.stat b,.stat span{display:block}.stat b{font-size:.9rem}.stat span{font-size:.7rem;opacity:.72}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 14px 0;position:sticky;top:0;z-index:20;background:linear-gradient(var(--cream) 80%,transparent)}.tab{border:0;background:#e7ece8;padding:9px 4px;border-radius:14px;cursor:pointer}.tab strong,.tab span{display:block}.tab strong{font-size:1.08rem}.tab span{font-size:.67rem;color:var(--soft);font-weight:800}.tab[aria-selected=true]{background:var(--g);color:#fff;box-shadow:0 8px 18px rgba(18,63,53,.2)}.tab[aria-selected=true] span{color:#cde0d8}main{padding:14px 14px calc(150px + env(safe-area-inset-bottom))}
+.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:8px 2px 10px}.section-title h2{font-size:1.14rem;margin:0}.section-title p{font-size:.77rem;color:var(--soft);margin:2px 0 0}.badge{font-size:.7rem;font-weight:900;color:var(--g2);background:var(--mint);padding:6px 9px;border-radius:10px;white-space:nowrap}
+.map-box{background:#fff;border-radius:22px;padding:10px;box-shadow:var(--shadow)}.map-box svg{display:block;width:100%;height:auto;border-radius:15px}.marker{cursor:pointer}.marker .pin{transition:.2s;transform-box:fill-box;transform-origin:center}.marker:active .pin,.marker.active .pin{transform:scale(1.2);filter:drop-shadow(0 2px 5px rgba(0,0,0,.25))}.marker text{fill:#fff;font-size:14px;font-weight:900;pointer-events:none}.marker .label{fill:#23352e;font-size:8.6px}.legend{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;color:var(--soft);font-size:.7rem;padding:9px 4px 2px}.legend span{display:flex;align-items:center;gap:4px}.lg{width:9px;height:9px;border-radius:50%}.caption{text-align:center;color:var(--soft);font-size:.7rem;margin:5px 0 2px}
+.notice{display:flex;gap:10px;background:#fff6df;border:1px solid #f0dcaa;border-radius:17px;padding:13px;margin:14px 0}.notice i{font-style:normal;font-size:1.2rem}.notice strong,.notice span{display:block}.notice strong{font-size:.88rem}.notice span{font-size:.77rem;color:#77694b;margin-top:2px}.head{display:flex;justify-content:space-between;align-items:flex-end;margin:18px 2px 12px}.head h2{font-size:1.22rem;margin:0}.head p{font-size:.77rem;color:var(--soft);margin:3px 0 0}
+.event{display:grid;grid-template-columns:61px 15px 1fr;gap:8px;position:relative;padding-bottom:12px}.event:before{content:"";position:absolute;left:68px;top:20px;bottom:-8px;width:2px;background:var(--line)}.event:last-child:before{display:none}.event time{text-align:right;font-size:.7rem;font-weight:850;color:var(--soft);padding-top:11px;line-height:1.25}.dot{width:12px;height:12px;background:#9ab8aa;border:3px solid var(--cream);box-shadow:0 0 0 2px #9ab8aa;border-radius:50%;margin-top:15px;z-index:2}.major .dot{background:var(--orange);box-shadow:0 0 0 2px var(--orange)}.card{background:#fff;border:1px solid #e8ece9;border-radius:18px;padding:13px;box-shadow:0 7px 18px rgba(22,50,40,.06)}.card h3{font-size:.98rem;margin:3px 0 5px}.card p{font-size:.8rem;color:var(--soft);margin:0}.tag{display:inline-block;font-size:.63rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--g2);background:var(--mint);padding:4px 7px;border-radius:8px}.actions{display:flex;gap:7px;margin-top:10px}.btn{display:inline-flex;border-radius:10px;padding:7px 10px;font-size:.74rem;font-weight:850;background:#eef2ef;color:var(--g)}.btn.primary{background:var(--g);color:#fff}
+.page-title{margin:8px 0 0}.page-sub{color:var(--soft);font-size:.84rem;margin:3px 0 15px}.cluster,.food,.check{background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:0 6px 17px rgba(22,50,40,.06)}.cluster h3,.food h3{font-size:1rem;margin:0}.cluster p,.food p{font-size:.79rem;color:var(--soft);margin:4px 0 10px}.links{display:flex;flex-wrap:wrap;gap:7px}.food{position:relative}.food>a{position:absolute;right:14px;top:14px;font-size:.72rem;color:var(--blue);font-weight:850}.check label{display:flex;gap:10px;align-items:flex-start}.check input{width:19px;height:19px;accent-color:var(--g2);margin-top:2px}.check span{font-size:.84rem}.check:has(input:checked) span{text-decoration:line-through;color:#95a09a}
+.bottom{position:fixed;z-index:60;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(94%,720px);display:grid;grid-template-columns:repeat(3,1fr);background:rgba(17,54,45,.96);padding:7px;border-radius:20px;box-shadow:0 16px 36px rgba(8,30,24,.3)}.nav{border:0;background:transparent;color:#bcd0c8;border-radius:14px;padding:8px 5px;font-size:.7rem;font-weight:800}.nav b{display:block;font-size:1rem}.nav.active{background:#fff;color:var(--g)}
+.overlay{position:fixed;inset:0;background:rgba(8,25,20,.55);z-index:80;opacity:0;pointer-events:none;transition:.2s}.overlay.show{opacity:1;pointer-events:auto}.sheet{position:fixed;z-index:81;left:50%;bottom:0;transform:translate(-50%,105%);width:min(100%,760px);background:#fff;border-radius:25px 25px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px rgba(0,0,0,.2);transition:.25s}.sheet.show{transform:translate(-50%,0)}.handle{width:44px;height:5px;background:#d5ddd9;border-radius:5px;margin:-9px auto 14px}.sheet-top{display:flex;gap:11px}.sheet-num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;flex:none}.sheet h2{font-size:1.15rem;margin:0}.meta{font-size:.76rem;color:var(--soft)}.sheet-note{font-size:.84rem;color:#4f5d57;background:#f3f7f4;border-radius:14px;padding:12px;margin:14px 0}.sheet-actions{display:grid;grid-template-columns:1fr auto;gap:8px}.sheet-actions a,.sheet-actions button{border:0;border-radius:13px;padding:11px 14px;font-weight:850}.sheet-actions a{background:var(--g);color:#fff;text-align:center}.sheet-actions button{background:#edf1ee}@media(min-width:700px){.event{grid-template-columns:78px 16px 1fr}.event:before{left:86px}}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <header class="hero">
-      <div class="eyebrow"><span>BATAM · 4D3N</span><span>10–13 DEC 2026</span></div>
-      <h1>慢慢吃，<br>也好好玩。</h1>
-      <p>手机行程 · 所有 Batam 时间均为 WIB</p>
-      <div class="hero-meta">
-        <span class="hero-chip"><svg aria-hidden="true"><use href="#icon-ship"/></svg>Batam Center</span>
-        <span class="hero-chip"><svg aria-hidden="true"><use href="#icon-hotel"/></svg>3 nights</span>
-        <span class="hero-chip"><svg aria-hidden="true"><use href="#icon-clock"/></svg>MYT − 1 hour</span>
-      </div>
-    </header>
+<section id="itinerary" class="view">
+<header class="hero"><div class="eyebrow">Island escape · Indonesia</div><h1>Batam 4D3N</h1><p>10–13 December 2026 · WIB unless marked MYT</p><div class="stats"><div class="stat"><b>4 days</b><span>3 nights</span></div><div class="stat"><b>2 hotels</b><span>Manuka · Ando</span></div><div class="stat"><b>Batam Center</b><span>Both ferry trips</span></div></div></header>
+<div class="tabs" role="tablist"><button class="tab" aria-selected="true" data-day="day1"><strong>10</strong><span>THU · D1</span></button><button class="tab" aria-selected="false" data-day="day2"><strong>11</strong><span>FRI · D2</span></button><button class="tab" aria-selected="false" data-day="day3"><strong>12</strong><span>SAT · D3</span></button><button class="tab" aria-selected="false" data-day="day4"><strong>13</strong><span>SUN · D4</span></button></div>
+<main>
+<section><div class="section-title"><div><h2>Route preview</h2><p>Tap a marker to view the stop details.</p></div><div class="badge" id="map-label">DAY 1</div></div><div class="map-box"><svg viewBox="0 0 360 300" aria-label="Route preview"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7f4ed"/><stop offset="1" stop-color="#e8f0f5"/></linearGradient></defs><rect width="360" height="300" rx="15" fill="url(#bg)"/><path d="M0 76H360M0 210H360M92 0V300M255 0V300" stroke="#fff" stroke-width="7" opacity=".72"/><path d="M24 264C85 245 87 188 145 171S221 112 340 73" fill="none" stroke="#c8d8d0" stroke-width="13" stroke-linecap="round" opacity=".7"/><polyline id="route" points="" fill="none" stroke="#1f6b56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g id="markers"></g></svg><div class="legend"><span><i class="lg" style="background:#e8833a"></i>Food</span><span><i class="lg" style="background:#3284bd"></i>Attraction</span><span><i class="lg" style="background:#1f6b56"></i>Hotel / transport</span><span><i class="lg" style="background:#7b67b4"></i>Activity</span></div><div class="caption">Route preview only — use Google Maps for live navigation.</div></div></section>
 
-    <section id="itinerary-view" class="site-view">
-      <div class="day-tabs" role="tablist" aria-label="选择行程日期">
-        <button class="day-tab" id="tab-d1" role="tab" aria-selected="true" aria-controls="day1"><strong>10</strong><span>THU · D1</span></button>
-        <button class="day-tab" id="tab-d2" role="tab" aria-selected="false" aria-controls="day2"><strong>11</strong><span>FRI · D2</span></button>
-        <button class="day-tab" id="tab-d3" role="tab" aria-selected="false" aria-controls="day3"><strong>12</strong><span>SAT · D3</span></button>
-        <button class="day-tab" id="tab-d4" role="tab" aria-selected="false" aria-controls="day4"><strong>13</strong><span>SUN · D4</span></button>
-      </div>
-      <main>
-        <section class="panel" id="day1" role="tabpanel" aria-labelledby="tab-d1">
-          <div class="notice"><svg aria-hidden="true"><use href="#icon-bell"/></svg><div><strong>抵达 Batam 后先换回程票</strong><span>完成入境后，到码头柜台兑换 12 月 13 日回程票。</span></div></div>
-          <div class="section-head"><div><h2>抵达与 Batam Center</h2><p>Kluang → JB → Batam</p></div><p>10 Dec · Thu</p></div>
-          <div class="timeline">
-            <article class="event major"><time>07:00<br>MYT</time><div class="dot"></div><div class="event-card"><span class="tag">巴士</span><h3>Kluang → JB Larkin</h3><p>预计 09:00 MYT 前抵达。</p></div></article>
-            <article class="event"><time>09:00<br>MYT</time><div class="dot"></div><div class="event-card"><span class="tag">Grab</span><h3>JB Larkin → Stulang Laut</h3><p>抵达 Larkin 后直接叫车前往码头。</p><div class="actions"><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Stulang+Laut+Ferry+Terminal"><svg aria-hidden="true"><use href="#icon-nav"/></svg>码头导航</a></div></div></article>
-            <article class="event major"><time>10:15<br>MYT</time><div class="dot"></div><div class="event-card"><span class="tag">换票</span><h3>Stulang Laut Ferry Terminal</h3><p>提早一小时抵达并办理手续。</p></div></article>
-            <article class="event"><time>11:15<br>MYT</time><div class="dot"></div><div class="event-card"><span class="tag">开船</span><h3>前往 Batam Center</h3><p>注意抵达后切换为 WIB 时间。</p></div></article>
-            <article class="event major"><time>13:05<br>WIB</time><div class="dot"></div><div class="event-card"><span class="tag">抵达</span><h3>Batam Center Ferry Terminal</h3><p>入境后先兑换回程票，再离开码头。</p><div class="actions"><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Batam+Center+International+Ferry+Terminal"><svg aria-hidden="true"><use href="#icon-nav"/></svg>打开地图</a></div></div></article>
-            <article class="event"><time>午后</time><div class="dot"></div><div class="event-card"><span class="tag">午餐</span><h3>Ikan Bakar Cianjur</h3><p>烤鸡不错；必点 Nasi Liwet。鱼可能稍干。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ikan+Bakar+Cianjur+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>下午</time><div class="dot"></div><div class="event-card"><span class="tag">甜点</span><h3>Mula Patisserie</h3><p>Mochi Cheesecake、海盐 Brownie 必点；Crêpe 普通。太饱可改 Maru Bake House。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mula+Patisserie+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>入住</time><div class="dot"></div><div class="event-card"><span class="tag">第一晚</span><h3>Manuka by Havis</h3><p>寄放行李或办理入住，稍作休息。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Manuka+by+Havis+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>晚餐</time><div class="dot"></div><div class="event-card"><span class="tag">避开高峰</span><h3>BPK Chika</h3><p>Iga Bakar、招牌烤五花肉；咖喱也不错。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BPK+Chika+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>晚上</time><div class="dot"></div><div class="event-card"><span class="tag">按摩</span><h3>Spring Massage Center</h3><p>第一晚体验。还有胃口可外带 Pisang Keju。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Spring+Massage+Center+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-          </div>
-        </section>
+<section id="day1" class="panel"><div class="notice"><i>🎫</i><div><strong>Handle the return ticket before leaving the terminal</strong><span>Exchange the return ticket and ask whether the 11:40 WIB sailing can be moved to 12:40, 13:40 or later.</span></div></div><div class="head"><div><h2>Arrival and Manuka area</h2><p>Kluang → JB → Batam</p></div><div class="badge">10 DEC · THU</div></div><div class="timeline">
+<article class="event major"><time>07:00<br>MYT</time><div class="dot"></div><div class="card"><span class="tag">Coach</span><h3>Kluang → JB Larkin</h3><p>Take the 07:00 coach and aim to reach Larkin before 09:00 MYT.</p></div></article>
+<article class="event"><time>09:00<br>MYT</time><div class="dot"></div><div class="card"><span class="tag">Grab</span><h3>Larkin → Stulang Laut</h3><p>Book a Grab immediately after arrival.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Stulang+Laut+Ferry+Terminal" target="_blank">Open map</a></div></div></article>
+<article class="event major"><time>10:15<br>MYT</time><div class="dot"></div><div class="card"><span class="tag">Check-in</span><h3>Stulang Laut Ferry Terminal</h3><p>Arrive at least one hour early to exchange tickets and complete boarding procedures.</p></div></article>
+<article class="event"><time>11:15<br>MYT</time><div class="dot"></div><div class="card"><span class="tag">Ferry</span><h3>Depart for Batam Center</h3><p>Batam is one hour behind Malaysia.</p></div></article>
+<article class="event major"><time>13:05<br>WIB</time><div class="dot"></div><div class="card"><span class="tag">Arrival</span><h3>Batam Center Ferry Terminal</h3><p>Clear immigration, collect the luggage, exchange the return ticket and ask about later sailings and fees.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Batam+Center+International+Ferry+Terminal" target="_blank">Open map</a></div></div></article>
+<article class="event"><time>14:20<br>– 15:30</time><div class="dot"></div><div class="card"><span class="tag">Lunch</span><h3>Ikan Bakar Cianjur</h3><p>Order grilled chicken and Nasi Liwet. The fish can be slightly dry, so keep the fish order small.</p><div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ikan+Bakar+Cianjur+Batam" target="_blank">Directions</a></div></div></article>
+<article class="event"><time>16:00<br>– 16:30</time><div class="dot"></div><div class="card"><span class="tag">Night 1</span><h3>Check in at Manuka by Havis</h3><p>Drop off the luggage and keep the afternoon around the hotel area.</p></div></article>
+<article class="event major"><time>16:30<br>– 17:45</time><div class="dot"></div><div class="card"><span class="tag">Near Manuka</span><h3>Joyi Cafe Penuin</h3><p>Tiramisu, cheese tart and hojicha latte. Keep the order light enough for dinner.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Joyi+Cafe+Penuin+Batam" target="_blank">Directions</a></div></div></article>
+<article class="event"><time>19:00<br>– 20:15</time><div class="dot"></div><div class="card"><span class="tag">Before peak</span><h3>BPK Chika</h3><p>Iga Bakar, signature grilled pork belly and curry.</p></div></article>
+<article class="event"><time>20:30<br>– 22:00</time><div class="dot"></div><div class="card"><span class="tag">Massage</span><h3>Spring Massage Center</h3><p>First massage experience. Order Pisang Keju for delivery afterwards if needed.</p></div></article>
+</div></section>
 
-        <section class="panel" id="day2" role="tabpanel" aria-labelledby="tab-d2" hidden>
-          <div class="notice"><svg aria-hidden="true"><use href="#icon-bag"/></svg><div><strong>今天换酒店</strong><span>Manuka 退房后先到 Ando Hotel 寄放行李。</span></div></div>
-          <div class="section-head"><div><h2>市区咖啡馆、购物与 Harbour Bay</h2><p>Grand Batam Mall 预留 2–3 小时</p></div><p>11 Dec · Fri</p></div>
-          <div class="timeline">
-            <article class="event"><time>08:00</time><div class="dot"></div><div class="event-card"><span class="tag">出发准备</span><h3>Manuka 收拾行李</h3><p>先把行李全部收好，但暂时留在房内；贵重物品随身携带。</p></div></article>
-            <article class="event major"><time>09:00<br>– 10:15</time><div class="dot"></div><div class="event-card"><span class="tag">开门时抵达</span><h3>Joyi Cafe Penuin</h3><p>08:40 左右从 Manuka 叫 Grab 出发。强推提拉米苏、Cheese Tart、Hojicha Latte；预留 75 分钟慢慢吃。</p><div class="actions"><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Joyi+Cafe+Penuin+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>10:30<br>– 11:00</time><div class="dot"></div><div class="event-card"><span class="tag">退房</span><h3>回 Manuka 拿行李</h3><p>吃完 Joyi 先回 Manuka，检查充电器、证件、浴室和床边，拿齐行李后正式退房。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Manuka+by+Havis+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>酒店导航</a></div></div></article>
-            <article class="event"><time>11:00<br>– 11:40</time><div class="dot"></div><div class="event-card"><span class="tag">换酒店</span><h3>Ando Hotel 寄放行李</h3><p>带行李叫 Grab 到 Ando，先在柜台登记寄放，同时确认正式入住时间。护照、现金和贵重物品不寄放。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ando+Hotel+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>11:40<br>– 12:20</time><div class="dot"></div><div class="event-card"><span class="tag">文化景点</span><h3>Budhi Bhakti Temple</h3><p>预留 30–40 分钟参观、拍照。入内保持安静，拍摄神像或参拜者前先看现场规定。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Budhi+Bhakti+Temple+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event major"><time>12:30<br>– 15:20</time><div class="dot"></div><div class="event-card"><span class="tag">购物约 3 小时</span><h3>Grand Batam Mall</h3><p>逛街、穿插休息；LG 层 Fur Elise 吃 Pistachio，TOP 100 买蒜香花生和 Zanana。Joyi 吃得饱就只加轻食，不硬塞一顿午餐。</p><div class="actions"><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Grand+Batam+Mall"><svg aria-hidden="true"><use href="#icon-nav"/></svg>商场导航</a></div></div></article>
-            <article class="event"><time>15:20<br>– 15:50</time><div class="dot"></div><div class="event-card"><span class="tag">甜点</span><h3>itsumō TART</h3><p>重点吃 Cheese Tart，不久坐，为后面行程留一点缓冲。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=itsumo+TART+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>15:50<br>– 16:20</time><div class="dot"></div><div class="event-card"><span class="tag">只外带</span><h3>itc.h cafe</h3><p>买 Salt Bread 就走，不安排堂食。如果等 Grab 较久，最迟 16:30 离开。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=itc.h+cafe+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event major"><time>17:00<br>– 18:20</time><div class="dot"></div><div class="event-card"><span class="tag">办理入住</span><h3>返回 Ando Hotel</h3><p>领回寄放行李、正式办理入住，回房洗澡、充电和整理战利品。18:20 左右再出发前往 Harbour Bay。</p><div class="actions"><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ando+Hotel+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>酒店导航</a></div></div></article>
-            <article class="event"><time>19:00<br>– 20:30</time><div class="dot"></div><div class="event-card"><span class="tag">Harbour Bay</span><h3>Baycity Seafood</h3><p>18:20 左右叫 Grab 出发，点咸蛋 Sotong、奶油虾婆，其他海鲜按人数加点。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Baycity+Seafood+Harbour+Bay"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>20:45<br>– 22:15</time><div class="dot"></div><div class="event-card"><span class="tag">按摩</span><h3>Pure Massage & Spa</h3><p>第二晚体验，与 Spring 分开。建议出发前先确认当晚有位；结束后直接回 Ando 休息。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Pure+Massage+and+Spa+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-          </div>
-        </section>
+<section id="day2" class="panel" hidden><div class="notice"><i>🧳</i><div><strong>Hotel change today</strong><span>Visit Gazoz while staying next door, then return to Manuka for the luggage and transfer to Ando.</span></div></div><div class="head"><div><h2>Cafe, temple, shopping and Harbour Bay</h2><p>Almost three hours at Grand Batam Mall</p></div><div class="badge">11 DEC · FRI</div></div><div class="timeline">
+<article class="event"><time>08:00</time><div class="dot"></div><div class="card"><span class="tag">Pack</span><h3>Prepare for check-out</h3><p>Pack everything but leave the luggage in the room. Keep valuables with you.</p></div></article>
+<article class="event major"><time>08:30<br>– 09:45</time><div class="dot"></div><div class="card"><span class="tag">Next to Manuka</span><h3>Gazoz Cafe</h3><p>Walk over for French toast. Visiting now prevents a later backtrack.</p><div class="actions"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Gazoz+Cafe+Batam" target="_blank">Directions</a></div></div></article>
+<article class="event"><time>10:00<br>– 10:30</time><div class="dot"></div><div class="card"><span class="tag">Check-out</span><h3>Return to Manuka</h3><p>Collect the luggage and check chargers, documents, bathroom and bedside area.</p></div></article>
+<article class="event"><time>10:30<br>– 11:20</time><div class="dot"></div><div class="card"><span class="tag">Transfer</span><h3>Leave luggage at Ando Hotel</h3><p>Confirm the official check-in time. Do not store passports, cash or valuables.</p></div></article>
+<article class="event"><time>11:40<br>– 12:20</time><div class="dot"></div><div class="card"><span class="tag">Temple</span><h3>Budhi Bhakti Temple</h3><p>Allow 30–40 minutes and follow the on-site photography rules.</p></div></article>
+<article class="event major"><time>12:30<br>– 15:20</time><div class="dot"></div><div class="card"><span class="tag">Shopping</span><h3>Grand Batam Mall</h3><p>Visit Fur Elise for pistachio flavour, then buy garlic peanuts and Zanana at TOP 100. Add only a light meal if needed.</p></div></article>
+<article class="event"><time>15:20<br>– 15:45</time><div class="dot"></div><div class="card"><span class="tag">Dessert</span><h3>itsumō TART</h3><p>Stop for the cheese tart without staying too long.</p></div></article>
+<article class="event"><time>15:45<br>– 16:10</time><div class="dot"></div><div class="card"><span class="tag">Cake stop</span><h3>Little Box Premium</h3><p>Visit after itsumō TART to buy cakes. Keep this as a quick takeaway stop.</p><div class="actions"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Little+Box+Premium+Batam" target="_blank">Directions</a></div></div></article>
+<article class="event"><time>16:10<br>– 16:30</time><div class="dot"></div><div class="card"><span class="tag">Takeaway</span><h3>itc.h cafe</h3><p>Buy the salt bread and leave. No dine-in stop is planned; head back to Ando immediately afterwards.</p></div></article>
+<article class="event major"><time>17:00<br>– 18:20</time><div class="dot"></div><div class="card"><span class="tag">Check-in</span><h3>Return to Ando Hotel</h3><p>Collect the luggage, check in, shower, recharge and leave again at about 18:20.</p></div></article>
+<article class="event"><time>19:00<br>– 20:30</time><div class="dot"></div><div class="card"><span class="tag">Harbour Bay</span><h3>Baycity Seafood</h3><p>Salted egg sotong and butter slipper lobster.</p></div></article>
+<article class="event"><time>20:45<br>– 22:15</time><div class="dot"></div><div class="card"><span class="tag">Massage</span><h3>Pure Massage & Spa</h3><p>Confirm availability earlier in the day. Nagoya Foodcourt remains a backup only.</p></div></article>
+</div></section>
 
-        <section class="panel" id="day3" role="tabpanel" aria-labelledby="tab-d3" hidden>
-          <div class="notice"><svg aria-hidden="true"><use href="#icon-sun"/></svg><div><strong>Bluefire 放在傍晚</strong><span>傍晚光线最美；Belalang 与 Bluefire 同属东北偏远线。</span></div></div>
-          <div class="section-head"><div><h2>Belalang 与 Bluefire 偏远线</h2><p>建议包车或预留较长叫车时间</p></div><p>12 Dec · Sat</p></div>
-          <div class="timeline">
-            <article class="event"><time>早餐</time><div class="dot"></div><div class="event-card"><span class="tag">咖啡馆</span><h3>Gazoz Cafe</h3><p>点 French Toast。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Gazoz+Cafe+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event major"><time>午餐</time><div class="dot"></div><div class="event-card"><span class="tag">猪肉餐</span><h3>Warung Guling Pak Made</h3><p>猪肉饭或猪肉面；Pork Rib 偏甜，现场再决定。</p><div class="actions"><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Warung+Guling+Pak+Made+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>下午</time><div class="dot"></div><div class="event-card"><span class="tag">活动</span><h3>Belalang Adventure</h3><p>只安排射箭与射击；出发前确认是否需要预约。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Belalang+Adventure+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event major"><time>傍晚</time><div class="dot"></div><div class="event-card"><span class="tag">最佳光线</span><h3>Bluefire Beach Club</h3><p>现场买入门票进去打卡、看景。</p><div class="actions"><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bluefire+Beach+Club+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-            <article class="event"><time>晚餐</time><div class="dot"></div><div class="event-card"><span class="tag">回程</span><h3>Bhinneka Indonesian Resto & Cafe</h3><p>Nasi Bakul、Sate Ayam。</p><div class="actions"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bhinneka+Indonesian+Resto+Cafe+Batam"><svg aria-hidden="true"><use href="#icon-nav"/></svg>导航</a></div></div></article>
-          </div>
-        </section>
+<section id="day3" class="panel" hidden><div class="notice"><i>🌅</i><div><strong>Keep both remote stops together</strong><span>Confirm activity availability and transport one day earlier.</span></div></div><div class="head"><div><h2>Belalang and Bluefire remote route</h2><p>Allow extra Grab time or hire a driver</p></div><div class="badge">12 DEC · SAT</div></div><div class="timeline">
+<article class="event"><time>08:30<br>– 09:30</time><div class="dot"></div><div class="card"><span class="tag">Light breakfast</span><h3>Near Ando or at the hotel</h3><p>Keep breakfast simple because the pork meal is scheduled before lunch peak.</p></div></article>
+<article class="event major"><time>10:45<br>– 12:00</time><div class="dot"></div><div class="card"><span class="tag">Before peak</span><h3>Warung Guling Pak Made</h3><p>Share pork rice and pork noodles. The pork ribs are sweet, so decide on-site.</p></div></article>
+<article class="event"><time>12:00<br>– 13:00</time><div class="dot"></div><div class="card"><span class="tag">Remote drive</span><h3>Travel to Belalang</h3><p>Confirm the driver will travel there and whether the driver should wait for the return trip.</p></div></article>
+<article class="event"><time>13:00<br>– 15:00</time><div class="dot"></div><div class="card"><span class="tag">Archery + shooting</span><h3>Belalang Adventure</h3><p>Skip other activities. Reconfirm reservation rules, prices, hours and wet-weather arrangements.</p></div></article>
+<article class="event major"><time>15:30<br>– 18:15</time><div class="dot"></div><div class="card"><span class="tag">Best light</span><h3>Bluefire Beach Club</h3><p>Buy an entry ticket for photos, sea views and sunset light. Leave earlier if the weather is poor.</p></div></article>
+<article class="event"><time>19:30<br>– 21:00</time><div class="dot"></div><div class="card"><span class="tag">Return dinner</span><h3>Bhinneka Indonesian Resto & Cafe</h3><p>Allow about one hour for the return drive. Order Nasi Bakul and sate ayam.</p></div></article>
+</div></section>
 
-        <section class="panel" id="day4" role="tabpanel" aria-labelledby="tab-d4" hidden>
-          <div class="notice"><svg aria-hidden="true"><use href="#icon-clock"/></svg><div><strong>10:40 WIB 前抵达码头</strong><span>回程船 11:40 WIB 开出，不安排远点或排队名店。</span></div></div>
-          <div class="section-head"><div><h2>退房与回程</h2><p>Ando Hotel → Batam Center → JB</p></div><p>13 Dec · Sun</p></div>
-          <div class="timeline">
-            <article class="event"><time>早餐</time><div class="dot"></div><div class="event-card"><span class="tag">简单为主</span><h3>酒店或附近早餐</h3><p>避免排队名店，也不要安排远点。</p></div></article>
-            <article class="event major"><time>09:30</time><div class="dot"></div><div class="event-card"><span class="tag">退房</span><h3>Ando Hotel 出发</h3><p>预留市区交通与码头缓冲。</p></div></article>
-            <article class="event major"><time>10:40</time><div class="dot"></div><div class="event-card"><span class="tag">最迟抵达</span><h3>Batam Center Ferry Terminal</h3><p>换票并办理出境。</p><div class="actions"><a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Batam+Center+International+Ferry+Terminal"><svg aria-hidden="true"><use href="#icon-nav"/></svg>码头导航</a></div></div></article>
-            <article class="event"><time>11:40</time><div class="dot"></div><div class="event-card"><span class="tag">WIB</span><h3>开船回 JB</h3><p>记得 Batam 比马来西亚慢一小时。</p></div></article>
-          </div>
-        </section>
-      </main>
-    </section>
+<section id="day4" class="panel" hidden><div class="notice"><i>⏰</i><div><strong>Choose the correct return plan</strong><span>Visit Mula only if the ferry has been changed to 12:40 WIB or later.</span></div></div><div class="head"><div><h2>Check-out and return to JB</h2><p>Ando → Batam Center → Johor Bahru</p></div><div class="badge">13 DEC · SUN</div></div><div class="timeline">
+<article class="event"><time>08:30<br>– 09:30</time><div class="dot"></div><div class="card"><span class="tag">Both plans</span><h3>Check out from Ando Hotel</h3><p>Go to Mula only if a later ferry is confirmed; otherwise head towards the terminal.</p></div></article>
+<article class="event major"><time>10:00<br>– 11:15</time><div class="dot"></div><div class="card"><span class="tag">Later ferry only</span><h3>Mula Patisserie</h3><p>Mochi cheesecake and sea-salt brownie. Skip the ordinary crêpe. Switch to takeaway if there is a queue.</p></div></article>
+<article class="event"><time>Later<br>ferry</time><div class="dot"></div><div class="card"><span class="tag">13:40 preferred</span><h3>Mula → Batam Center Terminal</h3><p>Leave around 11:15. A 13:40 ferry gives comfortable time; a 12:40 ferry requires a much shorter visit.</p></div></article>
+<article class="event major"><time>10:40</time><div class="dot"></div><div class="card"><span class="tag">Original ferry</span><h3>Go directly to the terminal</h3><p>If the 11:40 WIB ferry remains unchanged, skip Mula and arrive no later than 10:40.</p></div></article>
+<article class="event"><time>11:40<br>WIB</time><div class="dot"></div><div class="card"><span class="tag">Original ticket</span><h3>Ferry to Johor Bahru</h3><p>If the ticket is changed, follow the new sailing time confirmed at the counter.</p></div></article>
+</div></section>
+</main></section>
 
-    <section id="places-view" class="site-view" hidden>
-      <main>
-        <h2 class="page-title">地点与必吃</h2><p class="page-sub">按区域整理；点击即可打开 Google Maps。</p>
-        <div class="map-cluster"><h3>Batam Center 东区</h3><p>适合第一天抵达后安排。</p><div class="link-grid"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Ikan+Bakar+Cianjur+Batam">Ikan Bakar Cianjur</a><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mula+Patisserie+Batam">Mula Patisserie</a><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maru+Bake+House+Batam">Maru Bake House</a></div></div>
-        <div class="map-cluster"><h3>Nagoya 与市中心</h3><p>酒店、寺庙、咖啡馆、按摩、商场与大部分餐厅集中区。</p><div class="link-grid"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Budhi+Bhakti+Temple+Batam">Budhi Bhakti Temple</a><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Joyi+Cafe+Penuin+Batam">Joyi Cafe</a><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=itc.h+cafe+Batam">itc.h cafe</a><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Grand+Batam+Mall">Grand Batam Mall</a><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BPK+Chika+Batam">BPK Chika</a><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Warung+Guling+Pak+Made+Batam">Warung Guling</a></div></div>
-        <div class="map-cluster"><h3>东北偏远线</h3><p>第三天安排，预留较长车程。</p><div class="link-grid"><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Belalang+Adventure+Batam">Belalang Adventure</a><a class="soft-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bluefire+Beach+Club+Batam">Bluefire Beach Club</a></div></div>
-        <div class="section-head"><h2>点单备忘</h2></div>
-        <div class="food-list">
-          <article class="food-card"><h3>Joyi Cafe Penuin</h3><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Joyi+Cafe+Penuin+Batam">地图</a><p>提拉米苏、Cheese Tart、Hojicha Latte。</p></article>
-          <article class="food-card"><h3>Baycity Seafood</h3><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Baycity+Seafood+Harbour+Bay">地图</a><p>咸蛋 Sotong、奶油虾婆。</p></article>
-          <article class="food-card"><h3>Mula Patisserie</h3><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mula+Patisserie+Batam">地图</a><p>Mochi Cheesecake、海盐 Brownie；Crêpe 普通。</p></article>
-          <article class="food-card"><h3>BPK Chika</h3><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=BPK+Chika+Batam">地图</a><p>Iga Bakar、烤五花肉、咖喱；尽量避开高峰。</p></article>
-          <article class="food-card"><h3>Fur Elise · Grand Batam Mall</h3><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Fur+Elise+Grand+Batam+Mall">地图</a><p>Pistachio 口味。</p></article>
-        </div>
-      </main>
-    </section>
-
-    <section id="checklist-view" class="site-view" hidden>
-      <main>
-        <h2 class="page-title">出发清单</h2><p class="page-sub">勾选状态只保存在这台设备的浏览器里。</p>
-        <div class="checklist">
-          <label class="check-row"><input type="checkbox" data-check="arrival-card"><span>填写 All Indonesia Arrival Card<small>12 月 7 日起可填写；完成后保存 QR code。</small></span></label>
-          <label class="check-row"><input type="checkbox" data-check="bus"><span>确认 Kluang → JB Larkin 巴士票<small>12 月 10 日 07:00 MYT 出发。</small></span></label>
-          <label class="check-row"><input type="checkbox" data-check="ferry-out"><span>确认去程船票<small>Stulang Laut 11:15 MYT → Batam Center 13:05 WIB。</small></span></label>
-          <label class="check-row"><input type="checkbox" data-check="return-ticket"><span>抵达后兑换回程票<small>完成 Batam 入境后，离开码头前办理。</small></span></label>
-          <label class="check-row"><input type="checkbox" data-check="belalang"><span>联系 Belalang Adventure<small>确认射箭与射击是否需要预约。</small></span></label>
-          <label class="check-row"><input type="checkbox" data-check="bluefire"><span>确认 Bluefire 当日入门票资讯<small>计划傍晚入场打卡。</small></span></label>
-          <label class="check-row"><input type="checkbox" data-check="hotel"><span>保存两间酒店订单<small>Manuka 第一晚；Ando 第二、三晚。</small></span></label>
-        </div>
-        <footer>Last planned · December 2026</footer>
-      </main>
-    </section>
-  </div>
-
-  <nav class="bottom-nav" aria-label="主要导航">
-    <button class="nav-btn" data-view="itinerary-view" aria-selected="true"><svg aria-hidden="true"><use href="#icon-calendar"/></svg><span>行程</span></button>
-    <button class="nav-btn" data-view="places-view" aria-selected="false"><svg aria-hidden="true"><use href="#icon-map"/></svg><span>地点</span></button>
-    <button class="nav-btn" data-view="checklist-view" aria-selected="false"><svg aria-hidden="true"><use href="#icon-check"/></svg><span>清单</span></button>
-  </nav>
-
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="icon-ship" viewBox="0 0 24 24"><path d="M3 19c1.2.8 2.4.8 3.6 0 1.2-.8 2.4-.8 3.6 0 1.2.8 2.4.8 3.6 0 1.2-.8 2.4-.8 3.6 0 1.2.8 2.4.8 3.6 0M5 16l-1-7 8-4 8 4-1 7M12 5V2M7 9h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-hotel" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M8 21v-7h8v7M7 9h.01M12 9h.01M17 9h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-nav" viewBox="0 0 24 24"><path d="m4 11 16-7-7 16-2-7-7-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M6 8V6a6 6 0 0 1 12 0v2M4 8h16l-1 13H5L4 8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M6 2v4M18 2v4M3 9h18M5 4h14a2 2 0 0 1 2 2v15H3V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15M15 6v15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="icon-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m7 12 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </svg>
-
-  <script>
-    const dayTabs=[...document.querySelectorAll('.day-tab')];
-    dayTabs.forEach(tab=>tab.addEventListener('click',()=>{
-      dayTabs.forEach(item=>item.setAttribute('aria-selected',String(item===tab)));
-      document.querySelectorAll('.panel').forEach(panel=>panel.hidden=panel.id!==tab.getAttribute('aria-controls'));
-      window.scrollTo({top:document.querySelector('.day-tabs').offsetTop,behavior:'smooth'});
-    }));
-    const navButtons=[...document.querySelectorAll('.nav-btn')];
-    navButtons.forEach(button=>button.addEventListener('click',()=>{
-      navButtons.forEach(item=>item.setAttribute('aria-selected',String(item===button)));
-      document.querySelectorAll('.site-view').forEach(view=>view.hidden=view.id!==button.dataset.view);
-      window.scrollTo({top:0,behavior:'smooth'});
-    }));
-    document.querySelectorAll('[data-check]').forEach(box=>{
-      const key='batam-'+box.dataset.check;
-      box.checked=localStorage.getItem(key)==='1';
-      box.addEventListener('change',()=>localStorage.setItem(key,box.checked?'1':'0'));
-    });
-  </script>
-</body>
-</html>
+<section id="places" class="view" hidden><main><h1 class="page-title">Places and food notes</h1><p class="page-sub">Grouped by area. Tap a place to open Google Maps.</p>
+<div class="cluster"><h3>Batam Center</h3><p>Arrival lunch and the conditional final-day cafe.</p><div class="links"><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ikan+Bakar+Cianjur+Batam">Ikan Bakar Cianjur</a><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Mula+Patisserie+Batam">Mula Patisserie</a></div></div>
+<div class="cluster"><h3>Central Batam</h3><p>Hotels, cafes, temple, shopping and massage.</p><div class="links"><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Manuka+by+Havis+Batam">Manuka</a><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ando+Hotel+Batam">Ando</a><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Joyi+Cafe+Penuin+Batam">Joyi</a><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gazoz+Cafe+Batam">Gazoz</a><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Grand+Batam+Mall">Grand Batam Mall</a></div></div>
+<div class="cluster"><h3>Remote northeast route</h3><p>Keep these together on Day 3.</p><div class="links"><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Belalang+Adventure+Batam">Belalang Adventure</a><a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Bluefire+Beach+Club+Batam">Bluefire Beach Club</a></div></div>
+<div class="section-title"><div><h2>What to order</h2><p>Quick reminders.</p></div></div>
+<article class="food"><h3>Joyi Cafe</h3><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Joyi+Cafe+Penuin+Batam">Map</a><p>Tiramisu, cheese tart and hojicha latte.</p></article><article class="food"><h3>Gazoz Cafe</h3><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gazoz+Cafe+Batam">Map</a><p>French toast.</p></article><article class="food"><h3>Little Box Premium</h3><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Little+Box+Premium+Batam">Map</a><p>Buy cakes after itsumō TART on Day 2.</p></article><article class="food"><h3>Mula Patisserie</h3><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Mula+Patisserie+Batam">Map</a><p>Mochi cheesecake and sea-salt brownie. The crêpe is ordinary.</p></article><article class="food"><h3>Baycity Seafood</h3><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Baycity+Seafood+Harbour+Bay">Map</a><p>Salted egg sotong and butter slipper lobster.</p></article>
+</main></section>
+<section id="checklist-view" class="view" hidden><main><h1 class="page-title">Before you go</h1><p class="page-sub">Progress is saved on this device.</p><div id="checks"></div></main></section>
+<nav class="bottom"><button class="nav active" data-view="itinerary"><b>◷</b>Itinerary</button><button class="nav" data-view="places"><b>⌖</b>Places</button><button class="nav" data-view="checklist-view"><b>✓</b>Checklist</button></nav>
+<div class="overlay" id="overlay"></div><aside class="sheet" id="sheet" aria-hidden="true"><div class="handle"></div><div class="sheet-top"><div class="sheet-num" id="sheet-num">1</div><div><h2 id="sheet-name">Place</h2><div class="meta" id="sheet-meta"></div></div></div><div class="sheet-note" id="sheet-note"></div><div class="sheet-actions"><a id="sheet-map" target="_blank">Open in Google Maps</a><button id="close">Close</button></div></aside>
+<script>
+const C={food:'#e8833a',place:'#3284bd',hotel:'#1f6b56',activity:'#7b67b4'};
+const D={
+day1:[['Batam Center Ferry Terminal','Terminal','13:05','hotel',300,70,'Exchange the return ticket and ask for a later sailing.'],['Ikan Bakar Cianjur','Lunch','14:20','food',260,124,'Grilled chicken and Nasi Liwet.'],['Manuka by Havis','Manuka','16:00','hotel',150,198,'Night 1 hotel.'],['Joyi Cafe Penuin','Joyi','16:30','food',112,222,'Tiramisu, cheese tart and hojicha latte.'],['BPK Chika','BPK','19:00','food',76,153,'Iga Bakar, grilled pork belly and curry.'],['Spring Massage Center','Massage','20:30','activity',54,91,'First massage experience.']],
+day2:[['Gazoz Cafe','Gazoz','08:30','food',118,220,'French toast next to Manuka.'],['Manuka by Havis','Check-out','10:00','hotel',148,198,'Return for the luggage and check out.'],['Ando Hotel','Bag drop','11:00','hotel',92,151,'Store luggage and return at 17:00.'],['Budhi Bhakti Temple','Temple','11:40','place',132,121,'Allow 30–40 minutes.'],['Grand Batam Mall','Mall','12:30','place',176,158,'Shopping, Fur Elise and TOP 100.'],['itsumō TART','Tart','15:20','food',222,118,'Cheese tart.'],['Little Box Premium','Little Box','15:45','food',244,132,'Buy cakes after itsumō TART. Quick takeaway stop.'],['itc.h cafe','Salt bread','16:10','food',270,157,'Takeaway salt bread only.'],['Ando Hotel','Check-in','17:00','hotel',105,174,'Return to the same hotel, collect luggage and check in. The marker is offset slightly so both Ando visits remain visible.'],['Baycity Seafood','Dinner','19:00','food',48,76,'Salted egg sotong and butter slipper lobster.'],['Pure Massage & Spa','Massage','20:45','activity',80,112,'Confirm availability earlier.']],
+day3:[['Ando Hotel','Ando','Morning','hotel',78,184,'Start with a simple breakfast.'],['Warung Guling Pak Made','Pork meal','10:45','food',122,170,'Pork rice and pork noodles.'],['Belalang Adventure','Belalang','13:00','activity',265,96,'Archery and shooting only.'],['Bluefire Beach Club','Bluefire','15:30','place',315,55,'Photos, sea view and sunset light.'],['Bhinneka Indonesian Resto & Cafe','Dinner','19:30','food',242,230,'Nasi Bakul and sate ayam.']],
+day4:[['Ando Hotel','Check-out','09:30','hotel',83,185,'Choose the correct ferry plan.'],['Mula Patisserie','Mula','10:00','food',242,151,'Later ferry only: mochi cheesecake and sea-salt brownie.'],['Batam Center Ferry Terminal','Terminal','10:40 / later','hotel',300,74,'Arrive one hour before the confirmed sailing.']]};
+const tabs=[...document.querySelectorAll('.tab')];tabs.forEach(b=>b.onclick=()=>selectDay(b.dataset.day));
+function selectDay(day){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.day===day));document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==day);buildMap(day)}
+function buildMap(day){const a=D[day],g=document.getElementById('markers');g.innerHTML='';document.getElementById('route').setAttribute('points',a.map(x=>x[4]+','+x[5]).join(' '));document.getElementById('map-label').textContent=day.replace('day','DAY ');a.forEach((s,i)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','marker');const y=s[5]<80?s[5]+34:s[5]-23;e.innerHTML=`<circle class="pin" cx="${s[4]}" cy="${s[5]}" r="16" fill="${C[s[3]]}" stroke="#fff" stroke-width="3"/><text x="${s[4]}" y="${s[5]+5}" text-anchor="middle">${i+1}</text><text class="label" x="${s[4]}" y="${y}" text-anchor="middle">${s[1]}</text>`;e.onclick=()=>openStop(s,i+1,e);g.appendChild(e)})}
+const overlay=document.getElementById('overlay'),sheet=document.getElementById('sheet');function openStop(s,n,m){document.querySelectorAll('.marker').forEach(x=>x.classList.toggle('active',x===m));const num=document.getElementById('sheet-num');num.textContent=n;num.style.background=C[s[3]];document.getElementById('sheet-name').textContent=s[0];document.getElementById('sheet-meta').textContent=s[2]+' · '+s[3];document.getElementById('sheet-note').textContent=s[6];document.getElementById('sheet-map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s[0]+' Batam');overlay.classList.add('show');sheet.classList.add('show')}
+function closeSheet(){overlay.classList.remove('show');sheet.classList.remove('show');document.querySelectorAll('.marker').forEach(x=>x.classList.remove('active'))}overlay.onclick=closeSheet;document.getElementById('close').onclick=closeSheet;
+const items=['From 7 December: complete the All Indonesia Arrival Card and save the QR code.','Check passport validity and save all travel documents.','Arrive at Stulang Laut by 10:15 MYT.','Exchange the return ticket before leaving Batam Center terminal.','Ask whether the return ferry can be moved to 12:40, 13:40 or later.','Confirm whether Belalang requires a reservation.','Confirm Day 3 remote-route transport.','Confirm Pure Massage availability on Day 2.','Prepare rupiah, eSIM, power bank, sunscreen and mosquito repellent.','Reach Batam Center one hour before the confirmed return ferry.'];const saved=JSON.parse(localStorage.getItem('batamChecklist')||'{}'),checks=document.getElementById('checks');items.forEach((t,i)=>{const d=document.createElement('div');d.className='check';d.innerHTML=`<label><input type="checkbox" ${saved[i]?'checked':''}><span>${t}</span></label>`;d.querySelector('input').onchange=e=>{saved[i]=e.target.checked;localStorage.setItem('batamChecklist',JSON.stringify(saved))};checks.appendChild(d)});
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==b.dataset.view);window.scrollTo({top:0,behavior:'smooth'})});buildMap('day1');
+</script>
+</body></html>
